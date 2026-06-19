@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: amazon-clone-react
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      # SPA rewrite: any path falls back to index.html so client-side
+      # routing (if you add React Router later) doesn't 404 on refresh.
+      # Not strictly needed today since you have zero routes, but it
+      # costs nothing now and saves you a confused bug report later.
+      - type: rewrite
+        source: /*
+        destination: /index.html
